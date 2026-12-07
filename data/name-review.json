@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-28T09:38:15.225Z",
-  "catalogGeneratedAt": "2026-10-28T09:38:15.063Z",
+  "generatedAt": "2026-12-07T11:05:55.214Z",
+  "catalogGeneratedAt": "2026-12-07T11:05:55.054Z",
   "instructions": [
     "This file contains only names not covered by data/canonical-name-map.json.",
     "Upload this file to ChatGPT for manual web-assisted research.",
@@ -9,12 +9,37 @@
     "After committing the updated map, rerun the Update Altema catalog GitHub Action."
   ],
   "summary": {
-    "catalogItems": 517,
-    "mappedItems": 500,
-    "unresolvedItems": 17,
-    "unresolvedUniqueNames": 17
+    "catalogItems": 526,
+    "mappedItems": 502,
+    "unresolvedItems": 24,
+    "unresolvedUniqueNames": 24
   },
   "items": [
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|G-セルフ パーフェクトパック",
+      "nameJa": "G-セルフ パーフェクトパック",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:436"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/436"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-e38ca182e3",
+          "cardKey": "ms:436",
+          "originalNameJa": "G-セルフ パーフェクトパック",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/436",
+          "attribute": "紫",
+          "role": "強襲",
+          "rating": "9",
+          "icon": "icons/altema/ms-g-セルフ-パーフェクトパック-4a3842c6.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/436.jpg"
+        }
+      ]
+    },
     {
       "kind": "ms",
       "suggestedMapKey": "ms|Gファイター",
@@ -36,7 +61,57 @@
           "role": "支援",
           "rating": "8.5",
           "icon": "icons/altema/ms-gファイター-01ef5ee6.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/430.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/430.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|R・ジャジャ(紫)",
+      "nameJa": "R・ジャジャ(紫)",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:435"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/435"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-6e1512ddd8",
+          "cardKey": "ms:435",
+          "originalNameJa": "R・ジャジャ(紫)",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/435",
+          "attribute": "紫",
+          "role": "白兵",
+          "rating": "8.5",
+          "icon": "icons/altema/ms-r・ジャジャ-紫-7139d8bf.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/435.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|ZプラスA1型(テスト機)",
+      "nameJa": "ZプラスA1型(テスト機)",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:432"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/432"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-bebf95db3d",
+          "cardKey": "ms:432",
+          "originalNameJa": "ZプラスA1型(テスト機)",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/432",
+          "attribute": "緑",
+          "role": "汎用",
+          "rating": "9",
+          "icon": "icons/altema/ms-zプラスa1型-テスト機-83ea3041.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/432.jpg"
         }
       ]
     },
@@ -61,7 +136,7 @@
           "role": "強襲",
           "rating": "8",
           "icon": "icons/altema/ms-カバカーリー-9ad3e371.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/423.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/423.jpg"
         }
       ]
     },
@@ -86,7 +161,32 @@
           "role": "汎用",
           "rating": "9.5",
           "icon": "icons/altema/ms-ガンダム-最終決戦仕様-f971f63f.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/419.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/419.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|ガンタンク(UR)",
+      "nameJa": "ガンタンク(UR)",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:437"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/437"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-679cdd7caf",
+          "cardKey": "ms:437",
+          "originalNameJa": "ガンタンク(UR)",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/437",
+          "attribute": "赤",
+          "role": "支援",
+          "rating": "8.5",
+          "icon": "icons/altema/ms-ガンタンク-ur-0c6fdd84.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/437.jpg"
         }
       ]
     },
@@ -111,7 +211,7 @@
           "role": "汎用",
           "rating": "8",
           "icon": "icons/altema/ms-ギュネイ専用ヤクト・ドーガ-ur-c7eed4a9.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/422.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/422.jpg"
         }
       ]
     },
@@ -136,7 +236,7 @@
           "role": "支援",
           "rating": "8.5",
           "icon": "icons/altema/ms-ザメル-黄-2f0d9209.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/427.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/427.jpg"
         }
       ]
     },
@@ -161,7 +261,7 @@
           "role": "重装",
           "rating": "9",
           "icon": "icons/altema/ms-ジ・oクロス-45481578.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/428.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/428.jpg"
         }
       ]
     },
@@ -186,7 +286,32 @@
           "role": "砲撃",
           "rating": "7.5",
           "icon": "icons/altema/ms-ジャムル・フィン-b8a3bdba.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/421.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/421.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|ジュアッグ",
+      "nameJa": "ジュアッグ",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:434"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/434"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-734a0f871b",
+          "cardKey": "ms:434",
+          "originalNameJa": "ジュアッグ",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/434",
+          "attribute": "紫",
+          "role": "狙撃",
+          "rating": "8.5",
+          "icon": "icons/altema/ms-ジュアッグ-697ec829.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/434.jpg"
         }
       ]
     },
@@ -211,7 +336,7 @@
           "role": "汎用",
           "rating": "8",
           "icon": "icons/altema/ms-トリスタン-e1aeebd6.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/426.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/426.jpg"
         }
       ]
     },
@@ -236,7 +361,7 @@
           "role": "砲撃",
           "rating": "9",
           "icon": "icons/altema/ms-ヒルドルブ-2a931ba9.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/431.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/431.jpg"
         }
       ]
     },
@@ -261,7 +386,7 @@
           "role": "強襲",
           "rating": "8",
           "icon": "icons/altema/ms-百式-黄-8c0ff576.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/icon/425.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/425.jpg"
         }
       ]
     },
@@ -289,7 +414,7 @@
           "role": "",
           "rating": "8.0",
           "icon": "icons/altema/pilot-ギュネイ・ガス-c0466-da8fdd33.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/376.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/376.jpg"
         }
       ]
     },
@@ -317,7 +442,7 @@
           "role": "",
           "rating": "8.0",
           "icon": "icons/altema/pilot-クァンタン・フェルモ-c0470-74c19d7d.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/380.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/380.jpg"
         }
       ]
     },
@@ -345,7 +470,7 @@
           "role": "",
           "rating": "7.5",
           "icon": "icons/altema/pilot-ダニー-c0465-8b982390.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/375.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/375.jpg"
         }
       ]
     },
@@ -373,7 +498,63 @@
           "role": "",
           "rating": "9.0",
           "icon": "icons/altema/pilot-デメジエール・ソンネン-c0475-5ee2c70b.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/385.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/385.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "pilot",
+      "suggestedMapKey": "pilot|ニッキ・ロベルト",
+      "nameJa": "ニッキ・ロベルト",
+      "occurrences": 1,
+      "pilotCardIds": [
+        "C0478"
+      ],
+      "cardKeys": [
+        "pilot:388"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/chara/388"
+      ],
+      "samples": [
+        {
+          "id": "altema-pilot-479b084148",
+          "cardKey": "pilot:388",
+          "originalNameJa": "ニッキ・ロベルト(C0478)",
+          "sourceUrl": "https://altema.jp/gundamuce/chara/388",
+          "attribute": "",
+          "role": "",
+          "rating": "8.5",
+          "icon": "icons/altema/pilot-ニッキ・ロベルト-c0478-99b64012.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/388.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "pilot",
+      "suggestedMapKey": "pilot|ハヤト・コバヤシ",
+      "nameJa": "ハヤト・コバヤシ",
+      "occurrences": 1,
+      "pilotCardIds": [
+        "C0481"
+      ],
+      "cardKeys": [
+        "pilot:391"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/chara/391"
+      ],
+      "samples": [
+        {
+          "id": "altema-pilot-740aee9191",
+          "cardKey": "pilot:391",
+          "originalNameJa": "ハヤト・コバヤシ(C0481)",
+          "sourceUrl": "https://altema.jp/gundamuce/chara/391",
+          "attribute": "",
+          "role": "",
+          "rating": "9.0",
+          "icon": "icons/altema/pilot-ハヤト・コバヤシ-c0481-2f43877c.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/391.jpg"
         }
       ]
     },
@@ -401,7 +582,7 @@
           "role": "",
           "rating": "8.0",
           "icon": "icons/altema/pilot-ビーチャ・オーレグ-c0469-618f0ec1.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/379.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/379.jpg"
         }
       ]
     },
@@ -429,7 +610,7 @@
           "role": "",
           "rating": "8.0",
           "icon": "icons/altema/pilot-ボブ-c0471-c0281ce6.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/381.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/381.jpg"
         }
       ]
     },
@@ -457,7 +638,7 @@
           "role": "",
           "rating": "8.0",
           "icon": "icons/altema/pilot-マスク-c0467-4492c721.jpg",
-          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/377.jpg"
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/377.jpg"
         }
       ]
     }
