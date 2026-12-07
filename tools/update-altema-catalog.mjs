@@ -125,6 +125,11 @@ function countByKind(items) {
 }
 
 function assertParseLooksComplete(kind, parsedCount, previousCount) {
+  if (!parsedCount) {
+    throw new Error(
+      `Parsed no ${kind} rows. Refusing to overwrite the catalog: the source response may be denied, empty, or have an unsupported layout.`
+    );
+  }
   if (!previousCount || !Number.isFinite(MIN_EXISTING_PARSE_RATIO) || MIN_EXISTING_PARSE_RATIO <= 0) return;
   const minimum = Math.floor(previousCount * MIN_EXISTING_PARSE_RATIO);
   if (parsedCount < minimum) {
@@ -212,41 +217,57 @@ function parseMarkdownListPage(markdown, kind, baseUrl) {
   const hrefPart = kind === 'ms' ? '/gundamuce/ms/' : '/gundamuce/chara/';
   const linkRe = /\[([^\]\n]+?)\]\((https?:\/\/[^)\s]+)\)/g;
   const items = [];
-  let match;
 
-  while ((match = linkRe.exec(section))) {
-    const name = clean(decodeMarkdown(match[1]));
-    const href = absolutize(match[2], baseUrl);
-    if (!href.includes(hrefPart)) continue;
-    if (!isRealItemName(name)) continue;
+  // Each list entry is a Markdown table row. Never borrow a rating or other
+  // fields from the next row; an incomplete row must stay incomplete.
+  for (const line of section.split(/\r?\n/)) {
+    const cells = line.split(/(?<!\\)\|/).map(cell => cell.trim());
+    if (cells[0] === '') cells.shift();
+    if (cells.at(-1) === '') cells.pop();
+    if (cells.length !== (kind === 'ms' ? 4 : 2)) continue;
 
-    const lineStart = section.lastIndexOf('\n', match.index) + 1;
-    const lineEnd = section.indexOf('\n', match.index);
-    const line = clean(section.slice(lineStart, lineEnd === -1 ? match.index + 260 : lineEnd));
-    const tail = clean(section.slice(match.index, Math.min(section.length, match.index + 360)));
-    const context = `${line} ${tail}`;
-    const rating = (context.match(/(\d+(?:\.\d+)?)\s*点/) || [])[1] || '';
+    const rating = (cells.at(-1).match(/^(\d+(?:\.\d+)?)\s*点$/) || [])[1] || '';
     if (!rating) continue;
 
-    items.push({
-      kind,
-      name,
-      sourceUrl: href,
-      remoteIcon: deriveAltemaBannerUrl(href, kind),
-      attribute: kind === 'ms' ? findFirst([context], ATTRIBUTES) : '',
-      role: kind === 'ms' ? findFirst([context], ROLES) : '',
-      rating
-    });
+    // The name cell can contain an inline image before the detail link.
+    const nameCell = cells[0].replace(/!\[[^\]\n]*\]\([^)\n]*\)/g, '');
+    for (const match of nameCell.matchAll(linkRe)) {
+      const name = clean(decodeMarkdown(match[1]));
+      const href = absolutize(match[2], baseUrl);
+      if (!href.includes(hrefPart) || !isRealItemName(name)) continue;
+
+      // MS attributes and roles come from their own cells, not name/URL text.
+      const cellText = cell => clean(decodeMarkdown(cell.replace(linkRe, '$1')));
+      items.push({
+        kind,
+        name,
+        sourceUrl: href,
+        remoteIcon: deriveAltemaBannerUrl(href, kind),
+        attribute: kind === 'ms' ? findFirst([cellText(cells[1])], ATTRIBUTES) : '',
+        role: kind === 'ms' ? findFirst([cellText(cells[2])], ROLES) : '',
+        rating
+      });
+      break;
+    }
   }
 
   return uniqueItems(items);
 }
 
 function extractSection(text, title) {
-  const titleIndex = text.indexOf(title);
-  if (titleIndex < 0) return text;
-  const nextMajorHeading = text.slice(titleIndex + title.length).search(/\n#{1,2}\s+/);
-  return nextMajorHeading < 0 ? text.slice(titleIndex) : text.slice(titleIndex, titleIndex + title.length + nextMajorHeading);
+  // Navigation links and TOC entries contain the same text as the heading.
+  // Select only the actual Markdown heading, ending at its next peer/parent.
+  let start;
+  let level;
+  for (const match of text.matchAll(/^ {0,3}(#{1,6})[ \t]+([^\r\n]+)$/gm)) {
+    if (start !== undefined) {
+      if (match[1].length <= level) return text.slice(start, match.index);
+    } else if (match[2].replace(/[ \t]+#+[ \t]*$/, '').trim() === title) {
+      start = match.index + match[0].length;
+      level = match[1].length;
+    }
+  }
+  return start === undefined ? '' : text.slice(start);
 }
 
 function deriveAltemaBannerUrl(url, kind) {
@@ -296,7 +317,9 @@ async function fetchTextDirect(url) {
     }
   });
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-  return await response.text();
+  const text = await response.text();
+  if (!text.trim()) throw new Error(`Empty response for ${url}`);
+  return text;
 }
 
 async function downloadIcon(url, kind, name, sourceUrl = 'https://altema.jp/gundamuce/') {
