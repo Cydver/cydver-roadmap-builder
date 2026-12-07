@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import { imageSize } from 'image-size';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -75,18 +76,24 @@ async function main() {
     for (const item of feedItems) {
       const sourceKey = normalizeSourceUrl(item.sourceUrl);
       const previous = previousBySourceUrl.get(sourceKey);
-      const iconUrl = item.remoteIcon || previous?.remoteIcon || deriveAltemaBannerUrl(item.sourceUrl, item.kind);
+      const pilot = item.kind === 'pilot';
+      const iconUrl = pilot
+        ? pilotPortraitUrl(item.sourceUrl, item.remoteIcon)
+        : item.remoteIcon || previous?.remoteIcon || deriveAltemaImageUrl(item.sourceUrl, item.kind);
+      const reusable = previous?.icon && await localIconExists(previous.icon, item.kind);
       let localIcon = '';
+      let validatedRemote = '';
 
       if (!previous) newCards += 1;
 
-      if (!REFRESH_ICONS && previous?.icon && await localIconExists(previous.icon)) {
+      if (!REFRESH_ICONS && reusable) {
         localIcon = previous.icon;
         reusedIcons += 1;
       } else if (iconUrl) {
         if (previous) missingIcons += 1;
         try {
           localIcon = await downloadIcon(iconUrl, item.kind, item.name, item.sourceUrl);
+          validatedRemote = iconUrl;
           downloadedIcons += 1;
         } catch (error) {
           console.warn(`Could not download icon for ${item.name}: ${error.message}`);
@@ -98,8 +105,10 @@ async function main() {
         id: previous?.id || `altema-${item.kind}-${hash(`${item.kind}:${item.name}:${item.sourceUrl}`).slice(0, 10)}`,
         kind: item.kind,
         name: item.name,
-        icon: localIcon || previous?.icon || iconUrl || '',
-        remoteIcon: iconUrl || previous?.remoteIcon || '',
+        icon: pilot ? localIcon || (reusable ? previous.icon : '')
+          : localIcon || previous?.icon || iconUrl || '',
+        remoteIcon: pilot ? validatedRemote || (reusable ? previous.remoteIcon || '' : '')
+          : iconUrl || previous?.remoteIcon || '',
         sourceUrl: item.sourceUrl,
         attribute: item.attribute || '',
         role: item.role || '',
@@ -170,12 +179,13 @@ function isShiroC0440(item) {
   return item?.kind === 'pilot' && normalizeSourceUrl(item.sourceUrl) === SHIRO_C0440.sourceUrl;
 }
 
-async function localIconExists(icon) {
+async function localIconExists(icon, kind) {
   const value = String(icon || '');
   if (!value.startsWith('icons/altema/')) return false;
   const candidate = path.resolve(root, value);
   if (!candidate.startsWith(`${outDir}${path.sep}`)) return false;
   try {
+    if (kind === 'pilot') return isPilotPortrait(await readFile(candidate));
     await access(candidate);
     return true;
   } catch {
@@ -211,7 +221,8 @@ function parseHtmlListPage(html, kind, baseUrl) {
 
     const sourceUrl = absolutize($link.attr('href'), baseUrl);
     const $img = $row.find('img').first();
-    const remoteIcon = imageSrc($img, baseUrl) || deriveAltemaBannerUrl(sourceUrl, kind);
+    const rowImage = imageSrc($img, baseUrl);
+    const remoteIcon = kind === 'pilot' ? pilotPortraitUrl(sourceUrl, rowImage) : rowImage || deriveAltemaImageUrl(sourceUrl, kind);
     const cells = $row.find('td,th').toArray().map(cell => clean($(cell).text()));
     const rating = (rowText.match(/(\d+(?:\.\d+)?)\s*点/) || [])[1] || '';
 
@@ -248,7 +259,9 @@ function parseMarkdownListPage(markdown, kind, baseUrl) {
     if (!rating) continue;
 
     // The name cell can contain an inline image before the detail link.
-    const nameCell = cells[0].replace(/!\[[^\]\n]*\]\([^)\n]*\)/g, '');
+    const inlineImageRe = /!\[[^\]\n]*\]\(([^)\n]*)\)/g;
+    const rowImages = [...cells[0].matchAll(inlineImageRe)].map(image => image[1]);
+    const nameCell = cells[0].replace(inlineImageRe, '');
     for (const match of nameCell.matchAll(linkRe)) {
       const name = clean(decodeMarkdown(match[1]));
       const href = absolutize(match[2], baseUrl);
@@ -260,7 +273,9 @@ function parseMarkdownListPage(markdown, kind, baseUrl) {
         kind,
         name,
         sourceUrl: href,
-        remoteIcon: deriveAltemaBannerUrl(href, kind),
+        remoteIcon: kind === 'pilot'
+          ? pilotPortraitUrl(href, rowImages.find(src => isMatchingPilotPortrait(href, src)))
+          : deriveAltemaImageUrl(href, kind),
         attribute: kind === 'ms' ? findFirst([cellText(cells[1])], ATTRIBUTES) : '',
         role: kind === 'ms' ? findFirst([cellText(cells[2])], ROLES) : '',
         rating
@@ -288,12 +303,43 @@ function extractSection(text, title) {
   return start === undefined ? '' : text.slice(start);
 }
 
-function deriveAltemaBannerUrl(url, kind) {
-  const m = String(url || '').match(/\/gundamuce\/(ms|chara)\/(\d+)/);
-  if (!m) return '';
-  const id = m[2];
-  if (kind === 'pilot' || m[1] === 'chara') return `https://img.altema.jp/gundamuce/chara/banner/${id}.jpg`;
-  return `https://img.altema.jp/gundamuce/mobile_suit/banner/${id}.jpg`;
+function pilotDetailId(url) {
+  try {
+    const detail = new URL(url);
+    return detail.origin === 'https://altema.jp'
+      ? detail.pathname.match(/^\/gundamuce\/chara\/(\d+)\/?$/)?.[1] || ''
+      : '';
+  } catch { return ''; }
+}
+
+function isMatchingPilotPortrait(sourceUrl, imageUrl) {
+  const id = pilotDetailId(sourceUrl);
+  if (!id || !imageUrl) return false;
+  try {
+    const img = new URL(imageUrl, sourceUrl);
+    return img.origin === 'https://img.altema.jp' &&
+      img.pathname.match(/^\/gundamuce\/chara\/icon\/(\d+)\.(?:jpe?g|png|webp|avif)$/i)?.[1] === id;
+  } catch { return false; }
+}
+
+function pilotPortraitUrl(sourceUrl, candidate) {
+  if (isMatchingPilotPortrait(sourceUrl, candidate)) return new URL(candidate, sourceUrl).href;
+  const id = pilotDetailId(sourceUrl);
+  return id ? `https://img.altema.jp/gundamuce/chara/icon/${id}.jpg` : '';
+}
+
+function deriveAltemaImageUrl(url, kind) {
+  if (kind === 'pilot') return pilotPortraitUrl(url);
+  const m = String(url || '').match(/\/gundamuce\/ms\/(\d+)/);
+  return m ? `https://img.altema.jp/gundamuce/mobile_suit/banner/${m[1]}.jpg` : '';
+}
+
+function isPilotPortrait(bytes) {
+  try {
+    const { type, width, height } = imageSize(bytes);
+    return ['jpg', 'png', 'webp', 'avif'].includes(type)
+      && width === height && width >= 64;
+  } catch { return false; }
 }
 
 function imageSrc($img, baseUrl) {
@@ -357,6 +403,7 @@ async function downloadIcon(url, kind, name, sourceUrl = 'https://altema.jp/gund
 
   const buffer = Buffer.from(await response.arrayBuffer());
   if (buffer.byteLength < 500) throw new Error('image response too small');
+  if (kind === 'pilot' && !isPilotPortrait(buffer)) throw new Error('expected a square pilot portrait');
 
   const urlPath = new URL(url).pathname;
   let ext = path.extname(urlPath).toLowerCase();

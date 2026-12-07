@@ -10,6 +10,7 @@
     "update-catalog": "npm run scrape-altema && npm run apply-canonical-names"
   },
   "dependencies": {
-    "cheerio": "^1.0.0"
+    "cheerio": "^1.0.0",
+    "image-size": "2.3.0"
   }
 }

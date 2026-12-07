@@ -15,6 +15,16 @@ const detail = (kind, id) => `${base}/${kind === 'ms' ? 'ms' : 'chara'}/${id}`;
 const link = (kind, id, name) => `[${name}](${detail(kind, id)})`;
 const ok = body => ({ status: 200, body });
 const denied = status => ({ status, body: 'Access denied' });
+const portrait = (id, ext = 'jpg') => `https://img.altema.jp/gundamuce/chara/icon/${id}.${ext}`;
+// Synthetic PNG header sufficient for the same dimensions reader used by the updater.
+function image(width, height) {
+  const bytes = Buffer.alloc(540);
+  Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex').copy(bytes);
+  bytes.writeUInt32BE(width, 16);
+  bytes.writeUInt32BE(height, 20);
+  return bytes;
+}
+const artwork = (width, height) => ({ status: 200, image: image(width, height).toString('base64') });
 
 // Deliberately synthetic rows, reflecting the public list-page structure,
 // not a copy of the unavailable failed Jina response.
@@ -77,7 +87,7 @@ const seedCatalog = JSON.stringify({ items: seedItems }, null, 2) + '\n';
 
 // Run the real CLI in a disposable copy. Every HTTP request is intercepted;
 // the test cannot contact Altema, Jina or the icon host.
-async function run(t, responses, { original = seedCatalog, env = {} } = {}) {
+async function run(t, responses, { original = seedCatalog, env = {}, cachedWide = [] } = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'altema-catalog-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(path.join(dir, 'tools'));
@@ -86,13 +96,18 @@ async function run(t, responses, { original = seedCatalog, env = {} } = {}) {
   await copyFile(path.join(root, 'tools', 'update-altema-catalog.mjs'), path.join(dir, 'tools', 'update-altema-catalog.mjs'));
   await symlink(path.join(root, 'node_modules'), path.join(dir, 'node_modules'), 'junction');
   if (original !== null) await writeFile(path.join(dir, 'data', 'catalog.json'), original);
-  for (const item of seedItems) await writeFile(path.join(dir, item.icon), 'existing icon');
+  for (const item of seedItems) {
+    await writeFile(path.join(dir, item.icon),
+      item.kind === 'pilot' ? image(cachedWide.includes(item.id) ? 480 : 200, 200) : 'existing icon');
+  }
   await writeFile(path.join(dir, 'mock-fetch.mjs'), `
     const responses = ${JSON.stringify(responses)};
     globalThis.fetch = async url => {
       const response = responses[String(url)];
       if (!response) throw new Error('Unexpected fetch: ' + url);
-      return new Response(response.body, { status: response.status });
+      return response.image
+        ? new Response(Buffer.from(response.image, 'base64'), { status: response.status, headers: { 'content-type': 'image/png' } })
+        : new Response(response.body, { status: response.status });
     };
   `);
   const result = spawnSync(process.execPath, ['--import', './mock-fetch.mjs', 'tools/update-altema-catalog.mjs'], {
@@ -226,4 +241,39 @@ test('C0440 has one stable entry if Altema includes it with a different label', 
 test('C0440 does not mask a broken pilot feed', async t => {
   const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok('# No usable pilots') });
   expectPreserved(result, seedCatalog, /Parsed no pilot rows/);
+});
+
+
+test('pilot Markdown retains the exact square inline image, including its extension', async t => {
+  const md = pilotMarkdown.replace(link('pilot', 9002, '試験キャラ(C0001)'),
+    `[![Image: 試験キャラ](${portrait(9002, 'png')}) 試験キャラ(C0001)](${detail('pilot', 9002)})`);
+  const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: denied(403), [jina(pilotUrl)]: ok(md),
+    [portrait(9002, 'png')]: artwork(200, 200) }, { cachedWide: ['keep-pilot-9002'] });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const pilot = JSON.parse(result.catalog).items.find(x => x.id === 'keep-pilot-9002');
+  assert.equal(pilot.remoteIcon, portrait(9002, 'png'));
+  assert.notEqual(pilot.icon, 'icons/altema/pilot-9002.jpg');
+  assert.match(pilot.icon, /[.]png$/);
+});
+test('rejects non-square downloads and never exposes a cached or remote banner as a pilot icon', async t => {
+  const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok(pilotHtml), [portrait(9002)]: artwork(480, 245) },
+    { cachedWide: ['keep-pilot-9002'] });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stderr, /expected a square pilot portrait/);
+  const pilot = JSON.parse(result.catalog).items.find(x => x.id === 'keep-pilot-9002');
+  assert.equal(pilot.icon, '');
+  assert.equal(pilot.remoteIcon, '');
+});
+test('a mismatched inline portrait is ignored and the exact pilot gets its own icon', async t => {
+  const html = pilotHtml.replace('試験キャラ(C0001)</a>', `<img src="${portrait(9003)}">試験キャラ(C0001)</a>`);
+  const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok(html), [portrait(9002)]: artwork(200, 200) },
+    { cachedWide: ['keep-pilot-9002'] });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal(JSON.parse(result.catalog).items.find(x => x.id === 'keep-pilot-9002').remoteIcon, portrait(9002));
+});
+test('Shiro exception uses his exact icon ID, not his article banner', async t => {
+  const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok(pilotHtml), [portrait(351)]: artwork(200, 200) },
+    { cachedWide: ['keep-pilot-351'] });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal(JSON.parse(result.catalog).items.find(x => x.id === 'keep-pilot-351').remoteIcon, portrait(351));
 });
