@@ -6317,11 +6317,23 @@
       "role": "",
       "rating": "6.0",
       "nameJa": "リン(C0443)"
+    },
+    {
+      "id": "altema-pilot-b8e976e751",
+      "kind": "pilot",
+      "name": "Shiro Amada (C0440)",
+      "icon": "icons/altema/pilot-shiro-amada-c0440-e69e5ec7.jpg",
+      "remoteIcon": "https://img.altema.jp/gundamuce/chara/banner/351.jpg",
+      "sourceUrl": "https://altema.jp/gundamuce/chara/351",
+      "attribute": "",
+      "role": "",
+      "rating": "8.0",
+      "nameJa": "シロー・アマダ(C0440)"
     }
   ],
   "nameMapping": {
     "mapVersion": 1,
-    "mappedItems": 526,
+    "mappedItems": 527,
     "unresolvedItems": 0,
     "unresolvedNames": 0
   }

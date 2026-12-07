@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T11:22:43.081Z",
+  "generatedAt": "2026-12-07T14:56:31.708Z",
   "catalogGeneratedAt": "2026-12-07T11:05:55.054Z",
   "instructions": [
     "This file contains only names not covered by data/canonical-name-map.json.",
@@ -9,8 +9,8 @@
     "After committing the updated map, rerun the Update Altema catalog GitHub Action."
   ],
   "summary": {
-    "catalogItems": 526,
-    "mappedItems": 526,
+    "catalogItems": 527,
+    "mappedItems": 527,
     "unresolvedItems": 0,
     "unresolvedUniqueNames": 0
   },

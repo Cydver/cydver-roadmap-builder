@@ -68,6 +68,11 @@ const seedItems = [['ms', 8002], ['ms', 8003], ['pilot', 9002], ['pilot', 9003]]
   remoteIcon: `https://img.altema.jp/old-${id}.jpg`,
   rating: '1'
 }));
+const shiroUrl = detail('pilot', 351);
+seedItems.push({
+  id: 'keep-pilot-351', kind: 'pilot', name: 'Shiro Amada (C0440)',
+  sourceUrl: shiroUrl, icon: 'icons/altema/pilot-351.jpg'
+});
 const seedCatalog = JSON.stringify({ items: seedItems }, null, 2) + '\n';
 
 // Run the real CLI in a disposable copy. Every HTTP request is intercepted;
@@ -107,7 +112,7 @@ async function run(t, responses, { original = seedCatalog, env = {} } = {}) {
 
 function expectSuccess(result) {
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /4 existing local icons reused, 0 icons downloaded/);
+  assert.match(result.stdout, /5 existing local icons reused, 0 icons downloaded/);
   const items = JSON.parse(result.catalog).items;
   assert.deepEqual(items.map(({ id, icon, sourceUrl }) => ({ id, icon, sourceUrl })),
     seedItems.map(({ id, icon, sourceUrl }) => ({ id, icon, sourceUrl })));
@@ -126,13 +131,13 @@ test('MS Markdown: actual heading, row-specific rating/attribute/role, no unrela
     ['赤強襲試験機9点', '青', '砲撃', '9.5'],
     ['試験機B', '緑', '狙撃', '7']
   ]);
-  assert.deepEqual(items.filter(x => x.kind === 'pilot').map(x => x.rating), ['9.0', '6.5']);
+  assert.deepEqual(items.filter(x => x.kind === 'pilot' && x.sourceUrl !== shiroUrl).map(x => x.rating), ['9.0', '6.5']);
 });
 
 test('pilot Markdown: actual heading, distinct card suffixes and scores, no unrelated or unrated rows; HTML MS unchanged', async t => {
   const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: denied(403), [jina(pilotUrl)]: ok(pilotMarkdown) });
   const items = expectSuccess(result);
-  assert.deepEqual(items.filter(x => x.kind === 'pilot').map(({ name, attribute, role, rating }) => [name, attribute, role, rating]), [
+  assert.deepEqual(items.filter(x => x.kind === 'pilot' && x.sourceUrl !== shiroUrl).map(({ name, attribute, role, rating }) => [name, attribute, role, rating]), [
     ['試験キャラ(C0001)', '', '', '9.0'],
     ['試験キャラ(C0002)', '', '', '6.5']
   ]);
@@ -148,7 +153,7 @@ test('both existing fallback responses can complete a refresh using synthetic ta
     [pilotUrl]: denied(403), [jina(pilotUrl)]: ok(pilotMarkdown)
   });
   const items = expectSuccess(result);
-  assert.deepEqual(items.map(x => x.rating), ['9.5', '7', '9.0', '6.5']);
+  assert.deepEqual(items.map(x => x.rating), ['9.5', '7', '9.0', '6.5', '8.0']);
 });
 
 test('only rated rows in the selected section count, even without a contents entry', async t => {
@@ -184,7 +189,8 @@ test('contents link alone is not a heading, even with data-like rows', async t =
 
 test('nonzero partial parse still triggers original 80% completeness guard against real catalog', async t => {
   const result = await run(t, { [msUrl]: denied(403), [jina(msUrl)]: ok(msMarkdown) }, { original: realCatalog });
-  expectPreserved(result, realCatalog, /Parsed only 2 ms rows, but the existing catalog contains 262.*80% safety threshold/);
+  const existingMs = JSON.parse(realCatalog).items.filter(item => item.kind === 'ms').length;
+  expectPreserved(result, realCatalog, new RegExp(`Parsed only 2 ms rows, but the existing catalog contains ${existingMs}.*80% safety threshold`));
 });
 
 test('late pilot failure preserves previous catalog after successful MS parse and icon reuse', async t => {
@@ -200,4 +206,24 @@ test('empty parsed catalog cannot be written when the ratio is disabled or no pr
     });
     expectPreserved(result, original, /Parsed no ms rows/);
   }
+});
+
+test('C0440 stays in a successful refresh, even with no upstream listing', async t => {
+  const items = expectSuccess(await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok(pilotHtml) }));
+  const shiro = items.at(-1);
+  assert.equal(shiro.name, 'シロー・アマダ(C0440)');
+  assert.equal(shiro.rating, '8.0');
+});
+
+test('C0440 has one stable entry if Altema includes it with a different label', async t => {
+  const included = pilotHtml.replace('</table>',
+    '<tr><td><a href="/gundamuce/chara/351/?ref=list">別表記(C9999)</a></td><td>8.5点</td></tr></table>');
+  const items = expectSuccess(await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok(included) }));
+  assert.equal(items.at(-1).name, 'シロー・アマダ(C0440)');
+  assert.equal(items.at(-1).rating, '8.5');
+});
+
+test('C0440 does not mask a broken pilot feed', async t => {
+  const result = await run(t, { [msUrl]: ok(msHtml), [pilotUrl]: ok('# No usable pilots') });
+  expectPreserved(result, seedCatalog, /Parsed no pilot rows/);
 });

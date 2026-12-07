@@ -14,6 +14,14 @@ const SOURCES = [
   { kind: 'pilot', label: 'Pilots', url: 'https://altema.jp/gundamuce/chararea/4' }
 ];
 
+// Altema lists this exact card outside the Builder’s UR pilot feed.
+const SHIRO_C0440 = {
+  kind: 'pilot',
+  name: 'シロー・アマダ(C0440)',
+  sourceUrl: 'https://altema.jp/gundamuce/chara/351',
+  rating: '8.0'
+};
+
 const ATTRIBUTES = ['赤', '青', '緑', '黄', '紫'];
 const ROLES = ['強襲', '重装', '汎用', '砲撃', '狙撃', '白兵', '支援'];
 
@@ -34,7 +42,7 @@ async function main() {
       .filter(item => item?.sourceUrl)
       .map(item => [normalizeSourceUrl(item.sourceUrl), item])
   );
-  const previousCounts = countByKind(previousItems);
+  const previousCounts = countByKind(previousItems.filter(item => !isShiroC0440(item)));
 
   if (previousItems.length) {
     console.log(`Loaded existing catalog with ${previousItems.length} items; unchanged cards will reuse their current local icons.`);
@@ -56,9 +64,15 @@ async function main() {
 
     const parsed = parseListPage(text, source.kind, source.url).slice(0, MAX_ITEMS);
     console.log(`Parsed ${parsed.length} ${source.kind} rows`);
-    assertParseLooksComplete(source.kind, parsed.length, previousCounts[source.kind] || 0);
+    const feedItems = parsed.filter(item => !isShiroC0440(item));
+    assertParseLooksComplete(source.kind, feedItems.length, previousCounts[source.kind] || 0);
 
-    for (const item of parsed) {
+    if (source.kind === 'pilot') {
+      const listed = parsed.find(isShiroC0440);
+      feedItems.push({ ...SHIRO_C0440, ...listed, name: SHIRO_C0440.name, sourceUrl: SHIRO_C0440.sourceUrl });
+    }
+
+    for (const item of feedItems) {
       const sourceKey = normalizeSourceUrl(item.sourceUrl);
       const previous = previousBySourceUrl.get(sourceKey);
       const iconUrl = item.remoteIcon || previous?.remoteIcon || deriveAltemaBannerUrl(item.sourceUrl, item.kind);
@@ -150,6 +164,10 @@ function normalizeSourceUrl(url) {
   } catch {
     return String(url || '').replace(/[?#].*$/, '').replace(/\/$/, '');
   }
+}
+
+function isShiroC0440(item) {
+  return item?.kind === 'pilot' && normalizeSourceUrl(item.sourceUrl) === SHIRO_C0440.sourceUrl;
 }
 
 async function localIconExists(icon) {
