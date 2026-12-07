@@ -2,7 +2,68 @@
   "version": 1,
   "description": "Manually reviewed canonical English names for Altema Gundam U.C. ENGAGE catalog entries. Reusable mappings are keyed by kind and normalized Japanese source name.",
   "updatedAt": "2026-07-20T18:05:17.637890Z",
-  "cards": {},
+  "cards": {
+    "ms:435": {
+      "name": "R-Jarja (Purple)",
+      "verified": true,
+      "nameJa": "R・ジャジャ(紫)",
+      "source": "Official franchise base R-Jarja; Purple is the Altema variant discriminator, not a claimed Global name suffix. JP announcement confirms the November close-combat R-Jarja, not the older blue raid or RS-Jarja. Japanese card source: https://altema.jp/gundamuce/ms/435; Evidence: https://manual.bandai-hobby.net/?categories%5B%5D=5&sort=new; https://www.teapaw.org/gundam_uce/status/2120411354192662806; https://raw.githubusercontent.com/Cydver/cydver-roadmap-builder/e4fea97340f4e71e854844d4daa7d8eb25e7a61e/data/name-review.json"
+    },
+    "ms:437": {
+      "name": "Guntank (UR)",
+      "verified": true,
+      "nameJa": "ガンタンク(UR)",
+      "source": "Official franchise base Guntank; UR is the Altema variant discriminator, not a Global suffix. JP anniversary announcement confirms UR Guntank with Hayato; not SR blue bombardment, Early Type or Mass Production Type. Japanese card source: https://altema.jp/gundamuce/ms/437; Evidence: https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=GD01-008_p2; https://www.teapawt.org/gundam_uce/status/2125171130562646147; https://raw.githubusercontent.com/Cydver/cydver-roadmap-builder/e4fea97340f4e71e854844d4daa7d8eb25e7a61e/data/name-review.json"
+    },
+    "ms:422": {
+      "name": "Gyunei's Jagd Doga (UR)",
+      "verified": true,
+      "nameJa": "ギュネイ専用ヤクト・ドーガ(UR)",
+      "source": "Matching exact UCE English base name in unofficial bilingual data, UR red generic; UR is a Builder discriminator distinguishing the older yellow SR card. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/422; Evidence: https://gacha-data.com/gundam-uc-engage/characters/582/"
+    },
+    "ms:427": {
+      "name": "Xamel (Yellow)",
+      "verified": true,
+      "nameJa": "ザメル(黄)",
+      "source": "Matching exact UCE English base name in unofficial bilingual data, UR yellow support; Yellow is an Altema/Builder discriminator, not a claimed Global suffix. Not red SR bombardment Xamel. Japanese card source: https://altema.jp/gundamuce/ms/427; Evidence: https://gacha-data.com/gundam-uc-engage/characters/590/"
+    },
+    "ms:434": {
+      "name": "Juaggu (Zeon Remnants)",
+      "verified": true,
+      "nameJa": "ジュアッグ",
+      "source": "Provisional English display rendering, not an official Global title. JP announcement and Japanese-only UCE data identify ジュアッグ（ジオン残党軍）; date, purple UR Record E, tags match Altema. Altema's role table says sniper but its prose and data record say bombardment. Franchise base Juaggu verified by Bandai; faction qualifier translated, no role data changed. Japanese card source: https://altema.jp/gundamuce/ms/434; Evidence: https://manual.bandai-hobby.net/?page=61&sort=brand; https://www.teapawt.org/gundam_uce/status/2117874730334343462; https://gacha-data.com/gundam-uc-engage/characters/597/"
+    },
+    "ms:425": {
+      "name": "Hyaku Shiki (Yellow)",
+      "verified": true,
+      "nameJa": "百式(黄)",
+      "source": "Matching exact UCE English base name in unofficial bilingual data, yellow UR raid Gundam ZZ Record D; Yellow is a Builder discriminator, not a Global title suffix. Existing blue Hyaku Shiki mapping preserved. Japanese card source: https://altema.jp/gundamuce/ms/425; Evidence: https://gacha-data.com/gundam-uc-engage/characters/588/"
+    },
+    "pilot:375": {
+      "name": "Danny",
+      "verified": true,
+      "nameJa": "ダニー(C0465)",
+      "source": "Evidence-supported provisional English rendering of ダニー, the ZZ Jamru Fin 3-D Team pilot, not an official exact Global C0465 name. Multiple franchise references corroborate identity and spelling. Japanese card source: https://altema.jp/gundamuce/chara/375; Evidence: https://gundam.fandom.com/wiki/Danny; https://gundamunofficial.com/mslibrary/universalcentury2.html; https://www.mahq.net/ama-01x/"
+    },
+    "pilot:388": {
+      "name": "Nikki Roberto",
+      "verified": true,
+      "nameJa": "ニッキ・ロベルト(C0478)",
+      "source": "Evidence-supported provisional English rendering of the named Zeonic Front pilot; franchise reference and game credits corroborate Nikki Roberto, official JP UCE announcement confirms character. Exact Global C0478 English string/publisher English spelling not independently confirmed. Japanese card source: https://altema.jp/gundamuce/chara/388; Evidence: https://gundam.fandom.com/wiki/Nikki_Roberto; https://www.mobygames.com/game/202412/kido-senshi-gundam-senshitachi-no-kiseki/credits/gamecube/; https://www.teapawt.org/gundam_uce/status/2118539260521525300"
+    },
+    "pilot:381": {
+      "name": "Bob",
+      "verified": true,
+      "nameJa": "ボブ(C0471)",
+      "source": "Evidence-supported provisional English rendering of ボブ, the 0083 Xamel pilot; not Guel Jeturk's Bob alias or a different pilot. Exact UR C0471 Global title not confirmed. Japanese card source: https://altema.jp/gundamuce/chara/381; Evidence: https://gundam.fandom.com/wiki/Bob; https://gundam.wiki.cre.jp/wiki/%E3%83%9C%E3%83%96; https://gacha-data.com/gundam-uc-engage/pilots/"
+    },
+    "pilot:377": {
+      "name": "Mask",
+      "verified": true,
+      "nameJa": "マスク(C0467)",
+      "source": "Official franchise alias Mask (Luin Lee), used instead of civilian name because Japanese C0467 explicitly says マスク. Exact Global UR string not confirmed. Japanese card source: https://altema.jp/gundamuce/chara/377; Evidence: https://en.gundam-official.com/character/q35dvicj4ll4nh07omfowd5l; https://gundam.fandom.com/wiki/Luin_Lee; https://gacha-data.com/gundam-uc-engage/pilots/"
+    }
+  },
   "names": {
     "ms|∀ガンダム": {
       "name": "Turn A Gundam",
@@ -2157,6 +2218,90 @@
       "verified": true,
       "nameJa": "ロラン・セアック",
       "source": "Manual web-assisted review (English U.C. ENGAGE naming and verified Gundam references)"
+    },
+    "ms|G-セルフ パーフェクトパック": {
+      "name": "G-Self Perfect Pack",
+      "verified": true,
+      "nameJa": "G-セルフ パーフェクトパック",
+      "source": "Official franchise spelling adapted to UCE's G-Self naming convention; exact Global card string not confirmed. Bandai's kit calls it Gundam G-Self Perfect Pack. JP announcement confirms the Perfect Pack card. Japanese card source: https://altema.jp/gundamuce/ms/436; Evidence: https://manual.bandai-hobby.net/?page=88; https://www.teapaw.org/gundam_uce/status/2125169824926142683; https://raw.githubusercontent.com/Cydver/cydver-roadmap-builder/e4fea97340f4e71e854844d4daa7d8eb25e7a61e/data/name-review.json"
+    },
+    "ms|Gファイター": {
+      "name": "G-Fighter",
+      "verified": true,
+      "nameJa": "Gファイター",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR green support; not the Gundam + G-Fighter card. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/430; Evidence: https://gacha-data.com/gundam-uc-engage/characters/593/"
+    },
+    "ms|ZプラスA1型(テスト機)": {
+      "name": "Zeta Plus A1 (Test Unit)",
+      "verified": true,
+      "nameJa": "ZプラスA1型(テスト機)",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR green generic; Test Unit retained, distinct from other Zeta Plus types. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/432; Evidence: https://gacha-data.com/gundam-uc-engage/characters/595/"
+    },
+    "ms|カバカーリー": {
+      "name": "Kabakali",
+      "verified": true,
+      "nameJa": "カバカーリー",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR red raid; also official Bandai kit spelling. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/423; Evidence: https://gacha-data.com/gundam-uc-engage/characters/583/; https://manual.bandai-hobby.net/?page=27&sort=brand"
+    },
+    "ms|ガンダム(最終決戦仕様)": {
+      "name": "Gundam (Final Battle Ver.)",
+      "verified": true,
+      "nameJa": "ガンダム(最終決戦仕様)",
+      "source": "Matching UCE English data record (unofficial), UR purple generic Record A; not generic Gundam or other RX-78-2 variants. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/419; Evidence: https://gacha-data.com/gundam-uc-engage/characters/579/"
+    },
+    "ms|ジ・Oクロス": {
+      "name": "The-Ox",
+      "verified": true,
+      "nameJa": "ジ・Oクロス",
+      "source": "Exact UCE bilingual data record (unofficial) pairs The-Ox with ジ・Oクロス, UR yellow armored Record C; not the fan rendering The-O Cross or plain The-O. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/428; Evidence: https://gacha-data.com/gundam-uc-engage/characters/591/; https://altema.jp/gundamuce/namahousou"
+    },
+    "ms|ジャムル・フィン": {
+      "name": "Jamru Fin",
+      "verified": true,
+      "nameJa": "ジャムル・フィン",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR red bombardment Record D; Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/421; Evidence: https://gacha-data.com/gundam-uc-engage/characters/581/"
+    },
+    "ms|トリスタン": {
+      "name": "Tristan",
+      "verified": true,
+      "nameJa": "トリスタン",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR yellow generic Record F. Do not add Gundam AN-01 to the game's shorter card label. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/426; Evidence: https://gacha-data.com/gundam-uc-engage/characters/589/"
+    },
+    "ms|ヒルドルブ": {
+      "name": "Hildolfr",
+      "verified": true,
+      "nameJa": "ヒルドルブ",
+      "source": "Exact UCE bilingual record (unofficial data reference), UR green bombardment; also official franchise spelling. Global release/string not independently confirmed. Japanese card source: https://altema.jp/gundamuce/ms/431; Evidence: https://gacha-data.com/gundam-uc-engage/characters/594/; https://en.gundam-official.com/news/ogrg834giqacqeshtbhcc42k"
+    },
+    "pilot|ギュネイ・ガス": {
+      "name": "Gyunei Guss",
+      "verified": true,
+      "nameJa": "ギュネイ・ガス",
+      "source": "Official franchise spelling; older UCE English pilot records also say Gyunei Guss, but this specific UR C0466 record remains Japanese in the public data reference. Keep C0466 automatically. Japanese card source: https://altema.jp/gundamuce/chara/376; Evidence: https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=GD05-095; https://gacha-data.com/gundam-uc-engage/pilots/"
+    },
+    "pilot|クァンタン・フェルモ": {
+      "name": "Quentin Fermo",
+      "verified": true,
+      "nameJa": "クァンタン・フェルモ",
+      "source": "Official Gundam franchise English spelling from Twilight AXIS announcement. Exact UR C0470 Global title not confirmed; not an invented phonetic variant. Japanese card source: https://altema.jp/gundamuce/chara/380; Evidence: https://en.gundam-official.com/news/i/news/video-music/news_video-music_20170511_131473p; https://gacha-data.com/gundam-uc-engage/pilots/"
+    },
+    "pilot|デメジエール・ソンネン": {
+      "name": "Demeziere Sonnen",
+      "verified": true,
+      "nameJa": "デメジエール・ソンネン",
+      "source": "Official franchise spelling in Bandai's Gundam Card Game, MS IGLOO Hildolfr pilot; exact UR C0475 Global string not confirmed. Japanese card source: https://altema.jp/gundamuce/chara/385; Evidence: https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=EB01-084; https://gundam.fandom.com/wiki/Demeziere_Sonnen"
+    },
+    "pilot|ハヤト・コバヤシ": {
+      "name": "Hayato Kobayashi",
+      "verified": true,
+      "nameJa": "ハヤト・コバヤシ",
+      "source": "Official franchise English spelling; older UCE English pilot records also agree, but this exact UR C0481 Global string not confirmed. Japanese anniversary announcement confirms new UR Hayato with Guntank. Japanese card source: https://altema.jp/gundamuce/chara/391; Evidence: https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST01-012_p1; https://gacha-data.com/gundam-uc-engage/pilots/; https://www.teapawt.org/gundam_uce/status/2125171130562646147; https://raw.githubusercontent.com/Cydver/cydver-roadmap-builder/e4fea97340f4e71e854844d4daa7d8eb25e7a61e/data/name-review.json"
+    },
+    "pilot|ビーチャ・オーレグ": {
+      "name": "Beecha Oleg",
+      "verified": true,
+      "nameJa": "ビーチャ・オーレグ",
+      "source": "Official franchise localized character name on Gundam's French-language official site (Latin spelling); franchise reference agrees. Exact UR C0469 Global string not confirmed. Japanese card source: https://altema.jp/gundamuce/chara/379; Evidence: https://fr.gundam-official.com/character/d0afhmjiys3yw85onii5wuh5; https://gundam.fandom.com/wiki/Beecha_Oleg"
     }
   }
 }
