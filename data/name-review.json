@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T15:25:25.135Z",
-  "catalogGeneratedAt": "2026-12-07T15:25:24.962Z",
+  "generatedAt": "2026-12-09T16:39:50.002Z",
+  "catalogGeneratedAt": "2026-12-09T16:39:49.844Z",
   "instructions": [
     "This file contains only names not covered by data/canonical-name-map.json.",
     "Upload this file to ChatGPT for manual web-assisted research.",
@@ -9,10 +9,64 @@
     "After committing the updated map, rerun the Update Altema catalog GitHub Action."
   ],
   "summary": {
-    "catalogItems": 527,
+    "catalogItems": 529,
     "mappedItems": 527,
-    "unresolvedItems": 0,
-    "unresolvedUniqueNames": 0
+    "unresolvedItems": 2,
+    "unresolvedUniqueNames": 2
   },
-  "items": []
+  "items": [
+    {
+      "kind": "ms",
+      "suggestedMapKey": "ms|ザクII改(赤)",
+      "nameJa": "ザクⅡ改(赤)",
+      "occurrences": 1,
+      "cardKeys": [
+        "ms:438"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/ms/438"
+      ],
+      "samples": [
+        {
+          "id": "altema-ms-68b1d96d60",
+          "cardKey": "ms:438",
+          "originalNameJa": "ザクⅡ改(赤)",
+          "sourceUrl": "https://altema.jp/gundamuce/ms/438",
+          "attribute": "赤",
+          "role": "汎用",
+          "rating": "8.5",
+          "icon": "icons/altema/ms-ザクii改-赤-5274841d.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/mobile_suit/banner/438.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "pilot",
+      "suggestedMapKey": "pilot|バーナード・ワイズマン",
+      "nameJa": "バーナード・ワイズマン",
+      "occurrences": 1,
+      "pilotCardIds": [
+        "C0482"
+      ],
+      "cardKeys": [
+        "pilot:392"
+      ],
+      "sourceUrls": [
+        "https://altema.jp/gundamuce/chara/392"
+      ],
+      "samples": [
+        {
+          "id": "altema-pilot-1a6fa7ed9c",
+          "cardKey": "pilot:392",
+          "originalNameJa": "バーナード・ワイズマン(C0482)",
+          "sourceUrl": "https://altema.jp/gundamuce/chara/392",
+          "attribute": "",
+          "role": "",
+          "rating": "8.5",
+          "icon": "icons/altema/pilot-バーナード・ワイズマン-c0482-d00c8d29.jpg",
+          "remoteIcon": "https://img.altema.jp/gundamuce/chara/icon/392.jpg"
+        }
+      ]
+    }
+  ]
 }
